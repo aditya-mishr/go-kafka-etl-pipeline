@@ -1,0 +1,43 @@
+server:
+  url: "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_population"
+  timeout: 30s
+  max_retries: 3
+  retry_delay: 2s
+
+kafka:
+  brokers:
+    - "localhost:9092"
+  topic: "html-table-data"
+  producer:
+    compression: "snappy"
+    required_acks: 1
+  consumer:
+    group_id: "table-consumer-group"
+    auto_offset_reset: "earliest"
+    enable_auto_commit: true
+
+database:
+  driver: "mysql"
+  host: "localhost"
+  port: 3306
+  username: "appuser"
+  password: "apppassword"
+  database: "tabledata"
+  table_prefix: "extracted_"
+  max_open_conns: 25
+  max_idle_conns: 5
+  conn_max_lifetime: 5m
+  batch_size: 100
+
+logging:
+  level: "info"
+  format: "json"
+
+schema:
+  inference:
+    sample_size: 100
+    date_formats:
+      - "2006-01-02"
+      - "02/01/2006"
+      - "01-02-2006"
+      - "2006-01-02 15:04:05"
